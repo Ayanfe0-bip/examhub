@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PWARegister from "./components/PWARegister";
+import PushNotifications from "./components/PushNotifications";
 
 export const metadata: Metadata = {
   title: {
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <PWARegister />
+        <PushNotifications />
         {children}
       </body>
     </html>
