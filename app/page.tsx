@@ -513,11 +513,114 @@ export default function Home() {
 
               <div className="mt-6 rounded-2xl bg-white/10 p-4">
                 <p className="text-xs font-bold text-purple-200">
-                  STUDENT QUESTION
-                </p>
+                  STUDENT QUESTION</p>
                 <p className="mt-2 text-sm leading-7">
                   Can you help me understand photosynthesis?
                 </p>
               </div>
 
-              <div className="mt-4 rounded-2xl bg-purple-500/20 p
+              <div className="mt-4 rounded-2xl bg-purple-500/20 p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-purple-200">
+                  <Sparkles size={15} /> AI EXAM COACH
+                </div>
+                <p className="mt-3 text-sm leading-7 text-white/90">
+                  Absolutely! Photosynthesis is the process through which
+                  green plants use sunlight, water and carbon dioxide
+                  to produce food.
+                </p>
+                <div className="mt-4 rounded-xl bg-white/10 p-3 text-xs text-purple-100">
+                  Learn the concept, explore examples and practise with questions.
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between text-xs text-purple-200">
+                <span>Understand more. Achieve more.</span>
+                <Sparkles size={18} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section id="features" className="py-24">
+        <div className="container">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-black tracking-[3px] text-purple-600">
+              THE EXAMHUB EXPERIENCE
+            </p>
+            <h2 className="section-heading mt-4">
+              Everything you need to prepare smarter.
+            </h2>
+            <p className="section-description">
+              Build knowledge, develop confidence and track your improvement.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <div key={feature.title} className="exam-tile card flex gap-5 p-7">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-purple-100 text-purple-700">
+                    <Icon size={27} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black">{feature.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-gray-500">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CALL TO ACTION */}
+      <section id="about" className="px-4 pb-24">
+        <div className="container relative overflow-hidden rounded-[35px] bg-gradient-to-br from-[#251247] via-[#4C238C] to-[#7045C2] px-7 py-16 text-center text-white sm:px-14">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
+          <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full border border-white/10" />
+          <div className="relative">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
+              <GraduationCap size={32} />
+            </div>
+            <h2 className="mx-auto mt-7 max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
+              Your future deserves your best preparation.
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-purple-100">
+              Start building the knowledge, confidence and discipline
+              that will take you closer to your academic goals.
+            </p>
+            <a href="#exams" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-black text-purple-800 transition hover:-translate-y-1 hover:bg-purple-100">
+              Begin Your Journey <ArrowRight size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-purple-100 bg-white py-10">
+        <div className="container flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+          <div>
+            <p className="text-xl font-black">
+              EXAM<span className="text-purple-700">HUB</span>
+            </p>
+            <p className="mt-1 text-xs text-gray-500">
+              Your Exam. Your Future. Your Success.
+            </p>
+          </div>
+          <p className="text-xs text-gray-500">
+            © 2026 EXAMHUB. All rights reserved.
+          </p>
+          <p className="text-xs font-bold text-gray-600">
+            Created by Ayanfe Innovation Labs Limited.
+          </p>
+        </div>
+      </footer>
+
+    </main>
+  );
+}
