@@ -337,7 +337,85 @@ export default function Home() {
           </div>
         </div>
       </section>
+  
+      {/* CBT PREPARATION — INTEGRATED PHOTOGRAPH */}
+<section className="relative overflow-hidden bg-[#F5F1FF] py-20 sm:py-24">
+<div className="hero-orb pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-purple-300/40 blur-[100px]" />
 
+    <div className="container relative grid items-center gap-10 md:grid-cols-2 md:gap-14">
+
+      {/* CBT STUDENT PHOTOGRAPH */}
+      <div className="relative order-2 min-h-[340px] sm:min-h-[440px] md:order-1">
+
+        <div className="absolute inset-8 rounded-full bg-purple-400/30 blur-[85px]" />
+
+        <div className="absolute inset-0 overflow-hidden">
+          <Image
+            src="/images/examhub-cbt-student.webp"
+            alt="Student practising a computer-based examination in a modern CBT centre"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-[58%_center]"
+            style={{
+              WebkitMaskImage: "radial-gradient(ellipse 78% 78% at 52% 50%, black 55%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 78% 78% at 52% 50%, black 55%, transparent 100%)",
+            }}
+          />
+
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F5F1FF]/65 via-transparent to-[#F5F1FF]/20" />
+
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F5F1FF]/45 via-transparent to-transparent" />
+        </div>
+
+        <div className="float-card absolute bottom-5 left-2 z-10 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur">
+          <p className="text-xs font-black text-purple-800">
+            Practise with purpose
+          </p>
+          <p className="mt-1 text-[10px] text-gray-500">
+            Build confidence one test at a time
+          </p>
+        </div>
+      </div>
+
+      {/* CBT TEXT */}
+      <div className="order-1 relative z-10 md:order-2">
+
+        <p className="text-xs font-black tracking-[3px] text-purple-700">
+          A MORE CONFIDENT EXAM DAY
+        </p>
+
+        <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#21143D] sm:text-5xl">
+          Get comfortable with the
+          <span className="block gradient-text">
+            CBT experience.
+          </span>
+        </h2>
+
+        <p className="mt-6 max-w-xl text-sm leading-8 text-gray-600 sm:text-base">
+          Prepare in a focused digital environment. Practise answering questions,
+          moving between questions and managing your time before the real examination.
+        </p>
+
+        <div className="mt-7 space-y-4">
+          {[
+            "Build familiarity with computer-based tests",
+            "Practise time management and question navigation",
+            "Review your answers and learn from mistakes",
+          ].map((item) => (
+            <div key={item} className="flex items-start gap-3 text-sm font-semibold text-gray-700">
+              <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-green-600" />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+
+        <a href="#exams" className="primary-button mt-9 inline-flex">
+          Explore exam practice <ArrowRight size={17} />
+        </a>
+
+      </div>
+    </div>
+  </section>
       {/* STUDENT PATHWAYS */}
       <section id="pathways" className="relative bg-white py-24">
 
