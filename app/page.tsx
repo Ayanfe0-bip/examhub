@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import {
   ArrowRight,
-  ArrowRight,
   BookOpen,
   BrainCircuit,
   CheckCircle2,
