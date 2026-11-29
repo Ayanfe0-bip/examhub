@@ -3,58 +3,66 @@ import {
   BookOpen,
   BrainCircuit,
   CheckCircle2,
+  ChevronRight,
   GraduationCap,
-  Headphones,
   Menu,
   ShieldCheck,
   Sparkles,
   Target,
   Trophy,
   Zap,
+  Clock,
+  Atom,
+  Calculator,
+  Languages,
+  BarChart3,
 } from "lucide-react";
 
 const exams = [
   {
     name: "JAMB / UTME",
-    description: "Prepare for your university entrance examination.",
+    tag: "UNIVERSITY ENTRANCE",
+    description: "Prepare for your next academic destination with realistic CBT practice.",
     icon: GraduationCap,
-    color: "#6D28D9",
-    background: "#F1EAFE",
-    label: "CBT PRACTICE",
+    color: "#8B5CF6",
+    bg: "#F1EAFE",
   },
   {
     name: "WAEC",
-    description: "Build confidence for your West African examinations.",
+    tag: "WEST AFRICAN EXAMINATION",
+    description: "Strengthen your knowledge with objective and theory preparation.",
     icon: BookOpen,
-    color: "#087F5B",
-    background: "#E4F7EF",
-    label: "OBJECTIVE & THEORY",
+    color: "#059669",
+    bg: "#E5F8EF",
   },
   {
     name: "NECO",
-    description: "Master your subjects and prepare for success.",
+    tag: "NATIONAL EXAMINATION",
+    description: "Practise important topics and build confidence for your examinations.",
     icon: ShieldCheck,
     color: "#D97706",
-    background: "#FFF3DC",
-    label: "EXAM PREPARATION",
+    bg: "#FFF3DC",
   },
 ];
 
 const pathways = [
   {
     name: "Science",
-    subjects: "Physics, Chemistry, Biology, Mathematics",
-    icon: "🔬",
+    description: "Physics, Chemistry, Biology and Mathematics.",
+    icon: Atom,
+    color: "#7C3AED",
   },
   {
     name: "Arts",
-    subjects: "Literature, Government, History, CRS",
-    icon: "📚",
+    description: "Literature, Government, History and related subjects.",
+    icon: Languages,
+    color: "#DB2777",
   },
   {
     name: "Commercial",
-    subjects: "Economics, Commerce, Accounting, Government",
-    icon: "📊",
+    description: "Economics, Commerce, Accounting and related subjects.",
+    icon: BarChart3,
+    color: "#059669",
   },
 ];
 
@@ -62,93 +70,82 @@ const features = [
   {
     icon: BrainCircuit,
     title: "EXAMHUB AI Coach",
-    description:
-      "Understand difficult topics, get explanations and practise with AI-powered questions.",
+    description: "Get explanations, understand difficult topics and practise with original AI-generated questions.",
   },
   {
     icon: Target,
-    title: "Real CBT Experience",
-    description:
-      "Practise with timed examinations, answer navigation and automatic scoring.",
+    title: "Realistic CBT Practice",
+    description: "Experience timed tests, question navigation, automatic submission and detailed results.",
   },
   {
     icon: Trophy,
-    title: "Track Your Progress",
-    description:
-      "Discover your strengths, identify weak subjects and monitor improvement.",
+    title: "Progress & Achievements",
+    description: "Monitor your performance, discover weak areas and celebrate your learning milestones.",
   },
   {
     icon: Zap,
     title: "Daily Challenges",
-    description:
-      "Build a consistent study habit with daily questions, streaks and rewards.",
+    description: "Stay consistent with daily questions, learning streaks and academic challenges.",
   },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <header className="sticky top-0 z-50 border-b border-[#eeeaf5] bg-white/95 backdrop-blur">
+    <main className="overflow-hidden">
+
+      {/* NAVIGATION */}
+      <header className="sticky top-0 z-50 border-b border-purple-100/70 bg-white/85 backdrop-blur-xl">
         <div className="container flex h-[76px] items-center justify-between">
-          <a href="#" className="flex items-center gap-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#6D28D9] text-white">
-              <BookOpen size={25} />
+
+          <a href="#" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-violet-900 text-white shadow-lg shadow-purple-300/40">
+              <BookOpen size={24} />
             </div>
             <div>
-              <span className="block text-xl font-black tracking-tight">
-                EXAM<span className="text-[#6D28D9]">HUB</span>
-              </span>
-              <span className="block text-[9px] font-bold tracking-[2px] text-gray-400">
-                LEARN. PRACTISE. SUCCEED.
-              </span>
+              <p className="text-xl font-black tracking-tight">
+                EXAM<span className="text-purple-700">HUB</span>
+              </p>
+              <p className="text-[9px] font-bold tracking-[2px] text-gray-400">
+                YOUR FUTURE STARTS HERE
+              </p>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-semibold text-gray-600 md:flex">
-            <a href="#exams" className="hover:text-purple-700">
-              Examinations
-            </a>
-            <a href="#pathways" className="hover:text-purple-700">
-              Subjects
-            </a>
-            <a href="#features" className="hover:text-purple-700">
-              Features
-            </a>
-            <a href="#about" className="hover:text-purple-700">
-              About
-            </a>
+          <nav className="hidden items-center gap-8 text-sm font-bold text-gray-600 md:flex">
+            <a href="#exams" className="transition hover:text-purple-700">Examinations</a>
+            <a href="#pathways" className="transition hover:text-purple-700">Subjects</a>
+            <a href="#features" className="transition hover:text-purple-700">Features</a>
+            <a href="#about" className="transition hover:text-purple-700">About</a>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="#exams"
-              className="hidden text-sm font-bold text-gray-700 sm:block"
-            >
-              Explore
-            </a>
-            <a href="#exams" className="primary-button text-sm">
-              Get Started <ArrowRight size={16} />
-            </a>
-            <button
-              aria-label="Open navigation"
-              className="rounded-lg p-2 text-gray-700 md:hidden"
-            >
-              <Menu size={23} />
-            </button>
-          </div>
+          <a href="#exams" className="primary-button text-sm">
+            Get Started <ArrowRight size={16} />
+          </a>
+
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-white">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-purple-100/70 blur-3xl" />
-        <div className="container relative grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-4 py-2 text-xs font-bold text-purple-700">
+      {/* HERO */}
+      <section className="hero-glow relative overflow-hidden">
+
+        <div className="hero-grid pointer-events-none absolute inset-0" />
+
+        <div className="hero-orb pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-purple-300/30 blur-[100px]" />
+
+        <div className="hero-orb pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-violet-300/25 blur-[100px]" />
+
+        <div className="container relative grid min-h-[650px] items-center gap-12 py-16 md:grid-cols-2 md:py-20">
+
+          {/* HERO TEXT */}
+          <div className="reveal relative z-10">
+
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-2 text-xs font-black tracking-wide text-purple-700 shadow-sm">
               <Sparkles size={15} />
-              YOUR SMARTER WAY TO EXAM SUCCESS
+              THE SMARTER WAY TO PREPARE
+              <span className="pulse-dot ml-1 h-2 w-2 rounded-full bg-green-500" />
             </div>
 
-            <h1 className="text-5xl font-black leading-[1.12] tracking-tight text-[#171329] sm:text-6xl">
+            <h1 className="max-w-xl text-[45px] font-black leading-[1.08] tracking-[-2.5px] text-[#171329] sm:text-6xl lg:text-[70px]">
               Your Exam.
               <br />
               Your Future.
@@ -156,265 +153,371 @@ export default function Home() {
               <span className="gradient-text">Your Success.</span>
             </h1>
 
-            <p className="mt-7 max-w-lg text-base leading-8 text-gray-500 sm:text-lg">
-              Prepare confidently for JAMB, WAEC and NECO. Practise smarter,
-              understand every topic and build the confidence to achieve your
-              academic goals.
+            <p className="mt-7 max-w-lg text-base leading-8 text-gray-600 sm:text-lg">
+              Your journey to academic excellence begins here.
+              Prepare for JAMB, WAEC and NECO with intelligent
+              practice, personalised learning and a smarter way
+              to understand every subject.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#exams" className="primary-button">
+              <a href="#exams" className="primary-button shine">
                 Start Preparing <ArrowRight size={18} />
               </a>
               <a href="#features" className="secondary-button">
-                Explore Features
+                Discover EXAMHUB
               </a>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-5 text-sm text-gray-500">
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-gray-500">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-green-600" />
-                Student focused
+                <CheckCircle2 size={16} className="text-green-600" />
+                Student-focused learning
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-green-600" />
-                AI-powered learning
+                <CheckCircle2 size={16} className="text-green-600" />
+                Intelligent practice
               </span>
             </div>
+
           </div>
 
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute inset-5 rounded-[40px] bg-purple-200 blur-3xl opacity-50" />
+          {/* HERO VISUAL */}
+          <div className="reveal reveal-delay-2 relative mx-auto w-full max-w-[510px]">
 
-            <div className="card relative overflow-hidden p-6 sm:p-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-purple-600">
-                    Your learning space
-                  </p>
-                  <h2 className="mt-2 text-2xl font-black">
-                    Ready to succeed?
-                  </h2>
-                </div>
-                <div className="rounded-2xl bg-purple-100 p-3 text-purple-700">
-                  <GraduationCap size={30} />
-                </div>
-              </div>
+            <div className="absolute inset-8 rounded-full bg-purple-300/50 blur-[75px]" />
 
-              <div className="mt-8 rounded-2xl bg-[#F6F2FF] p-5">
+            <div className="relative overflow-hidden rounded-[35px] border border-white/80 bg-gradient-to-br from-[#24134A] via-[#44218A] to-[#7650C9] p-5 shadow-[0_30px_90px_rgba(70,35,130,0.25)] sm:p-7">
+
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" />
+              <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full border border-white/10" />
+              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-purple-400/20 blur-3xl" />
+
+              <div className="relative">
+
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-gray-700">
-                    Your exam preparation
-                  </span>
-                  <Sparkles size={19} className="text-purple-600" />
-                </div>
-                <div className="mt-5 grid grid-cols-3 gap-3">
-                  {["JAMB", "WAEC", "NECO"].map((exam) => (
-                    <div
-                      key={exam}
-                      className="rounded-xl bg-white px-2 py-4 text-center shadow-sm"
-                    >
-                      <BookOpen
-                        className="mx-auto text-purple-600"
-                        size={23}
-                      />
-                      <p className="mt-2 text-xs font-black">{exam}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-gray-100 p-5">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-orange-100 p-3 text-orange-600">
-                    <BrainCircuit size={25} />
-                  </div>
                   <div>
-                    <p className="font-black">Meet your AI Exam Coach</p>
-                    <p className="mt-1 text-xs text-gray-500">
-                      Learn, practise and improve.
+                    <p className="text-xs font-bold tracking-[2px] text-purple-200">
+                      WELCOME TO YOUR FUTURE
+                    </p>
+                    <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+                      Think. Learn. Excel.
+                    </h2>
+                  </div>
+
+                  <div className="rounded-2xl border border-white/20 bg-white/10 p-3 text-white backdrop-blur">
+                    <GraduationCap size={29} />
+                  </div>
+                </div>
+
+                <div className="mt-7 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-semibold text-purple-200">
+                        YOUR EXAMINATION CENTRE
+                      </p>
+                      <p className="mt-1 text-lg font-black text-white">
+                        Choose your destination
+                      </p>
+                    </div>
+                    <Sparkles size={22} className="text-yellow-300" />
+                  </div>
+
+                  <div className="mt-5 grid grid-cols-3 gap-3">
+                    {exams.map((exam) => {
+                      const Icon = exam.icon;
+                      return (
+                        <a
+                          href="#exams"
+                          key={exam.name}
+                          className="float-card rounded-2xl bg-white p-3 text-center shadow-lg"
+                          style={{ animationDelay: `${exams.indexOf(exam) * 0.5}s` }}
+                        >
+                          <div
+                            className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl"
+                            style={{ background: exam.bg, color: exam.color }}
+                          >
+                            <Icon size={23} />
+                          </div>
+                          <p className="mt-3 text-[11px] font-black text-gray-800">
+                            {exam.name}
+                          </p>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="float-card-delay mt-5 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 text-white shadow-lg">
+                      <BrainCircuit size={30} />
+                    </div>
+                    <div>
+                      <p className="font-black text-white">
+                        EXAMHUB AI Coach
+                      </p>
+                      <p className="mt-1 text-xs text-purple-200">
+                        Your intelligent study companion.
+                      </p>
+                    </div>
+                    <div className="ml-auto rounded-full bg-green-400/20 px-3 py-1 text-[10px] font-bold text-green-300">
+                      AI
+                    </div>
+                  </div>
+
+                  <div className="mt-4 rounded-xl bg-black/20 p-3">
+                    <p className="text-xs leading-6 text-purple-100">
+                      Learn difficult concepts, explore explanations
+                      and practise with intelligent questions.
                     </p>
                   </div>
+
                 </div>
-                <div className="mt-5 flex items-center gap-2 text-sm font-bold text-purple-700">
-                  Smarter learning starts here
-                  <ArrowRight size={16} />
+
+                <div className="mt-5 flex items-center justify-between text-xs font-semibold text-purple-200">
+                  <span className="flex items-center gap-2">
+                    <Clock size={14} /> Learn at your pace
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <Target size={14} /> Aim higher
+                  </span>
                 </div>
+
               </div>
             </div>
+
+            {/* FLOATING BADGES */}
+            <div className="float-card absolute -left-5 top-24 hidden items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:flex">
+              <div className="rounded-xl bg-green-100 p-2 text-green-700">
+                <CheckCircle2 size={22} />
+              </div>
+              <div>
+                <p className="text-xs font-black text-gray-800">Stay Prepared</p>
+                <p className="text-[10px] text-gray-500">One question at a time</p>
+              </div>
+            </div>
+
+            <div className="float-card-delay absolute -right-4 bottom-24 hidden items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:flex">
+              <div className="rounded-xl bg-orange-100 p-2 text-orange-600">
+                <Trophy size={22} />
+              </div>
+              <div>
+                <p className="text-xs font-black text-gray-800">Keep Improving</p>
+                <p className="text-[10px] text-gray-500">Your future matters</p>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      <section id="exams" className="py-20">
+      {/* EXAMINATIONS */}
+      <section id="exams" className="relative py-24">
+
         <div className="container">
-          <div className="text-center">
+
+          <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black tracking-[3px] text-purple-600">
-              CHOOSE YOUR EXAMINATION
+              YOUR EXAMINATION. YOUR DESTINATION.
             </p>
-            <h2 className="section-heading mt-3">
-              Prepare for the exam that matters.
+            <h2 className="section-heading mt-4">
+              One platform. Three major examinations.
             </h2>
             <p className="section-description">
-              One learning platform. Multiple examination pathways. Everything
-              you need to prepare with confidence.
+              Access focused preparation for the examinations
+              that shape your academic journey.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+
             {exams.map((exam) => {
               const Icon = exam.icon;
+
               return (
                 <div
                   key={exam.name}
-                  className="card p-7 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                  className="exam-tile card group p-7"
                 >
-                  <div
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                    style={{
-                      backgroundColor: exam.background,
-                      color: exam.color,
-                    }}
-                  >
-                    <Icon size={29} />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="flex h-16 w-16 items-center justify-center rounded-2xl"
+                      style={{ background: exam.bg, color: exam.color }}
+                    >
+                      <Icon size={32} />
+                    </div>
+                    <ArrowRight
+                      className="text-gray-300 transition group-hover:translate-x-1 group-hover:text-purple-600"
+                      size={23}
+                    />
                   </div>
+
                   <p
-                    className="mt-6 text-[10px] font-black tracking-[2px]"
+                    className="mt-7 text-[10px] font-black tracking-[2px]"
                     style={{ color: exam.color }}
                   >
-                    {exam.label}
+                    {exam.tag}
                   </p>
-                  <h3 className="mt-2 text-2xl font-black">{exam.name}</h3>
-                  <p className="mt-3 min-h-12 text-sm leading-6 text-gray-500">
+
+                  <h3 className="mt-3 text-2xl font-black">
+                    {exam.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-gray-500">
                     {exam.description}
                   </p>
+
                   <a
                     href="#pathways"
-                    className="mt-7 flex items-center gap-2 text-sm font-black"
+                    className="mt-7 inline-flex items-center gap-2 text-sm font-black"
                     style={{ color: exam.color }}
                   >
-                    Explore preparation <ArrowRight size={17} />
+                    Explore preparation <ChevronRight size={17} />
                   </a>
                 </div>
               );
             })}
+
           </div>
         </div>
       </section>
 
-      <section id="pathways" className="bg-white py-20">
+      {/* STUDENT PATHWAYS */}
+      <section id="pathways" className="relative bg-white py-24">
+
         <div className="container">
-          <div className="text-center">
+
+          <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black tracking-[3px] text-purple-600">
-              LEARN YOUR WAY
+              BUILT FOR EVERY STUDENT
             </p>
-            <h2 className="section-heading mt-3">
-              Every student has a pathway.
+            <h2 className="section-heading mt-4">
+              Your subjects. Your learning journey.
             </h2>
             <p className="section-description">
-              Whether you study Science, Arts or Commercial subjects, EXAMHUB
-              helps you focus on what you need.
+              Explore preparation across Science, Arts and
+              Commercial subjects. Your study pathway should
+              match your academic goals.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {pathways.map((pathway) => (
-              <div
-                key={pathway.name}
-                className="card p-7 transition hover:-translate-y-1 hover:border-purple-300"
-              >
-                <span className="text-4xl">{pathway.icon}</span>
-                <h3 className="mt-5 text-2xl font-black">
-                  {pathway.name}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-500">
-                  {pathway.subjects}
-                </p>
-                <div className="mt-6 flex items-center gap-2 text-sm font-bold text-purple-700">
-                  Personalised subject practice
-                  <ArrowRight size={16} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
 
-      <section id="features" className="py-20">
-        <div className="container">
-          <div className="text-center">
-            <p className="text-xs font-black tracking-[3px] text-purple-600">
-              THE EXAMHUB ADVANTAGE
-            </p>
-            <h2 className="section-heading mt-3">
-              More than just past questions.
-            </h2>
-            <p className="section-description">
-              A complete learning experience designed to help students
-              understand, practise and improve.
-            </p>
-          </div>
+            {pathways.map((pathway) => {
+              const Icon = pathway.icon;
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {features.map((feature) => {
-              const Icon = feature.icon;
               return (
-                <div key={feature.title} className="card flex gap-5 p-7">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700">
-                    <Icon size={25} />
+                <div
+                  key={pathway.name}
+                  className="exam-tile card relative overflow-hidden p-7"
+                >
+                  <div
+                    className="absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-10 blur-2xl"
+                    style={{ background: pathway.color }}
+                  />
+
+                  <div
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl"
+                    style={{
+                      background: `${pathway.color}15`,
+                      color: pathway.color,
+                    }}
+                  >
+                    <Icon size={31} />
                   </div>
-                  <div>
-                    <h3 className="text-lg font-black">{feature.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-gray-500">
-                      {feature.description}
-                    </p>
+
+                  <h3 className="mt-7 text-2xl font-black">
+                    {pathway.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-gray-500">
+                    {pathway.description}
+                  </p>
+
+                  <div className="mt-7 flex items-center gap-2 text-sm font-bold text-purple-700">
+                    Personalised subject practice
+                    <ArrowRight size={16} />
                   </div>
                 </div>
               );
             })}
+
           </div>
         </div>
       </section>
 
-      <section id="about" className="px-4 pb-20">
-        <div className="container overflow-hidden rounded-[30px] bg-[#24134A] px-7 py-14 text-center text-white sm:px-12">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Headphones size={28} />
-          </div>
-          <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-black sm:text-4xl">
-            Your success story starts with preparation.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-purple-200">
-            Build your knowledge, practise consistently and take the next step
-            towards your academic future.
-          </p>
-          <a
-            href="#exams"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-black text-purple-800 transition hover:bg-purple-100"
-          >
-            Begin Your Journey <ArrowRight size={17} />
-          </a>
-        </div>
-      </section>
+      {/* AI COACH */}
+      <section className="relative overflow-hidden bg-[#1D103D] py-24 text-white">
 
-      <footer className="border-t border-[#ece9f3] bg-white py-9">
-        <div className="container flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+        <div className="hero-orb absolute -right-20 top-0 h-80 w-80 rounded-full bg-purple-500/30 blur-[100px]" />
+        <div className="hero-orb absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-blue-500/20 blur-[100px]" />
+
+        <div className="container relative grid items-center gap-14 md:grid-cols-2">
+
           <div>
-            <p className="text-lg font-black">
-              EXAM<span className="text-purple-700">HUB</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-white/10 px-4 py-2 text-xs font-bold text-purple-200">
+              <Sparkles size={15} />
+              INTELLIGENT LEARNING
+            </div>
+
+            <h2 className="mt-7 text-4xl font-black leading-tight sm:text-5xl">
+              Meet your personal
+              <span className="block text-purple-300">
+                AI Exam Coach.
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-lg text-sm leading-8 text-purple-100/75">
+              Difficult topic? Confusing explanation? Need more
+              practice? EXAMHUB AI Coach is designed to help you
+              understand concepts, generate practice questions
+              and improve your examination preparation.
             </p>
-            <p className="mt-1 text-xs text-gray-500">
-              Your Exam. Your Future. Your Success.
-            </p>
+
+            <div className="mt-8 space-y-4">
+              {[
+                "Understand difficult topics",
+                "Generate original practice questions",
+                "Get step-by-step explanations",
+                "Identify topics that need more attention",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3 text-sm font-semibold text-purple-100">
+                  <CheckCircle2 size={18} className="text-green-400" />
+                  {item}
+                </div>
+              ))}
+            </div>
+
+            <a href="#features" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-black text-purple-800 transition hover:-translate-y-1 hover:bg-purple-100">
+              Discover AI Learning <ArrowRight size={17} />
+            </a>
           </div>
-          <p className="text-xs text-gray-500">
-            © 2026 EXAMHUB. All rights reserved.
-          </p>
-          <p className="text-xs font-semibold text-gray-600">
-            Created by Ayanfe Innovation Labs Limited.
-          </p>
-        </div>
-      </footer>
-    </main>
-  );
-}
+
+          <div className="float-card relative mx-auto w-full max-w-md">
+
+            <div className="rounded-[30px] border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-xl">
+
+              <div className="flex items-center gap-4 border-b border-white/10 pb-5">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-400 to-pink-500">
+                  <BrainCircuit size={30} />
+                </div>
+                <div>
+                  <p className="text-lg font-black">EXAMHUB AI</p>
+                  <p className="text-xs text-purple-200">Your learning companion</p>
+                </div>
+                <span className="ml-auto h-2.5 w-2.5 rounded-full bg-green-400" />
+              </div>
+
+              <div className="mt-6 rounded-2xl bg-white/10 p-4">
+                <p className="text-xs font-bold text-purple-200">
+                  STUDENT QUESTION
+                </p>
+                <p className="mt-2 text-sm leading-7">
+                  Can you help me understand photosynthesis?
+                </p>
+              </div>
+
+              <div className="mt-4 rounded-2xl bg-purple-500/20 p
