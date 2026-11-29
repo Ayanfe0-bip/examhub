@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import PWARegister from "./components/PWARegister";
 
 export const metadata: Metadata = {
   title: {
@@ -14,6 +15,10 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "default",
     title: "EXAMHUB",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
@@ -30,7 +35,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <PWARegister />
+        {children}
+      </body>
     </html>
   );
 }
