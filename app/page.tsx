@@ -1,4 +1,7 @@
+import Image from "next/image";
+
 import {
+  ArrowRight,
   ArrowRight,
   BookOpen,
   BrainCircuit,
@@ -182,111 +185,61 @@ export default function Home() {
 
           </div>
 
-          {/* HERO VISUAL */}
-          <div className="reveal reveal-delay-2 relative mx-auto w-full max-w-[510px]">
+                    {/* INTEGRATED STUDENT HERO IMAGE */}
+          <div className="reveal reveal-delay-2 relative mx-auto min-h-[430px] w-full max-w-[590px] self-stretch sm:min-h-[520px] md:min-h-[590px]">
 
-            <div className="absolute inset-8 rounded-full bg-purple-300/50 blur-[75px]" />
+            <div className="absolute inset-8 rounded-full bg-purple-300/40 blur-[90px]" />
 
-            <div className="relative overflow-hidden rounded-[35px] border border-white/80 bg-gradient-to-br from-[#24134A] via-[#44218A] to-[#7650C9] p-5 shadow-[0_30px_90px_rgba(70,35,130,0.25)] sm:p-7">
+            <div className="absolute inset-0 overflow-hidden">
+              <Image
+                src="/images/examhub-student-hero.webp"
+                alt="Student preparing confidently with EXAMHUB"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain object-center sm:object-cover sm:object-[43%_center]"
+                style={{
+                  WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 7%, black 88%, transparent 100%)",
+                  maskImage: "linear-gradient(to bottom, transparent 0%, black 7%, black 88%, transparent 100%)",
+                }}
+              />
 
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" />
-              <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full border border-white/10" />
-              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-purple-400/20 blur-3xl" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fbfaff] via-[#fbfaff]/15 to-transparent" />
 
-              <div className="relative">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fbfaff]/75 via-transparent to-transparent" />
+            </div>
 
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold tracking-[2px] text-purple-200">
-                      WELCOME TO YOUR FUTURE
-                    </p>
-                    <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-                      Think. Learn. Excel.
-                    </h2>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/20 bg-white/10 p-3 text-white backdrop-blur">
-                    <GraduationCap size={29} />
-                  </div>
-                </div>
-
-                <div className="mt-7 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-semibold text-purple-200">
-                        YOUR EXAMINATION CENTRE
-                      </p>
-                      <p className="mt-1 text-lg font-black text-white">
-                        Choose your destination
-                      </p>
-                    </div>
-                    <Sparkles size={22} className="text-yellow-300" />
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-3 gap-3">
-                    {exams.map((exam) => {
-                      const Icon = exam.icon;
-                      return (
-                        <a
-                          href="#exams"
-                          key={exam.name}
-                          className="float-card rounded-2xl bg-white p-3 text-center shadow-lg"
-                          style={{ animationDelay: `${exams.indexOf(exam) * 0.5}s` }}
-                        >
-                          <div
-                            className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl"
-                            style={{ background: exam.bg, color: exam.color }}
-                          >
-                            <Icon size={23} />
-                          </div>
-                          <p className="mt-3 text-[11px] font-black text-gray-800">
-                            {exam.name}
-                          </p>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="float-card-delay mt-5 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
-
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 text-white shadow-lg">
-                      <BrainCircuit size={30} />
-                    </div>
-                    <div>
-                      <p className="font-black text-white">
-                        EXAMHUB AI Coach
-                      </p>
-                      <p className="mt-1 text-xs text-purple-200">
-                        Your intelligent study companion.
-                      </p>
-                    </div>
-                    <div className="ml-auto rounded-full bg-green-400/20 px-3 py-1 text-[10px] font-bold text-green-300">
-                      AI
-                    </div>
-                  </div>
-
-                  <div className="mt-4 rounded-xl bg-black/20 p-3">
-                    <p className="text-xs leading-6 text-purple-100">
-                      Learn difficult concepts, explore explanations
-                      and practise with intelligent questions.
-                    </p>
-                  </div>
-
-                </div>
-
-                <div className="mt-5 flex items-center justify-between text-xs font-semibold text-purple-200">
-                  <span className="flex items-center gap-2">
-                    <Clock size={14} /> Learn at your pace
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Target size={14} /> Aim higher
-                  </span>
-                </div>
-
+            <div className="float-card absolute left-1 top-16 z-10 hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-xl backdrop-blur sm:flex">
+              <div className="rounded-xl bg-green-100 p-2 text-green-700">
+                <CheckCircle2 size={22} />
               </div>
+
+              <div>
+                <p className="text-xs font-black text-gray-800">
+                  Study with confidence
+                </p>
+                <p className="text-[10px] text-gray-500">
+                  Your goals are within reach
+                </p>
+              </div>
+            </div>
+
+            <div className="float-card-delay absolute bottom-16 right-1 z-10 hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-xl backdrop-blur sm:flex">
+              <div className="rounded-xl bg-purple-100 p-2 text-purple-700">
+                <GraduationCap size={22} />
+              </div>
+
+              <div>
+                <p className="text-xs font-black text-gray-800">
+                  Your future starts here
+                </p>
+                <p className="text-[10px] text-gray-500">
+                  Prepare. Practise. Progress.
+                </p>
+              </div>
+            </div>
+
+          </div>
             </div>
 
             {/* FLOATING BADGES */}
