@@ -128,9 +128,8 @@ export default function Home() {
         </div>
       </header>
 
-      {/* HERO */}
+            {/* HERO */}
       <section className="hero-glow relative overflow-hidden">
-
         <div className="hero-grid pointer-events-none absolute inset-0" />
 
         <div className="hero-orb pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-purple-300/30 blur-[100px]" />
@@ -139,9 +138,7 @@ export default function Home() {
 
         <div className="container relative grid min-h-[650px] items-center gap-12 py-16 md:grid-cols-2 md:py-20">
 
-          {/* HERO TEXT */}
           <div className="reveal relative z-10">
-
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-2 text-xs font-black tracking-wide text-purple-700 shadow-sm">
               <Sparkles size={15} />
               THE SMARTER WAY TO PREPARE
@@ -182,10 +179,9 @@ export default function Home() {
                 Intelligent practice
               </span>
             </div>
-
           </div>
 
-                    {/* INTEGRATED STUDENT HERO IMAGE */}
+          {/* INTEGRATED STUDENT HERO IMAGE */}
           <div className="reveal reveal-delay-2 relative mx-auto min-h-[430px] w-full max-w-[590px] self-stretch sm:min-h-[520px] md:min-h-[590px]">
 
             <div className="absolute inset-8 rounded-full bg-purple-300/40 blur-[90px]" />
@@ -210,63 +206,25 @@ export default function Home() {
             </div>
 
             <div className="float-card absolute left-1 top-16 z-10 hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-xl backdrop-blur sm:flex">
-              <div className="rounded-xl bg-green-100 p-2 text-green-700">
-                <CheckCircle2 size={22} />
-              </div>
-
+              <CheckCircle2 size={22} className="text-green-700" />
               <div>
-                <p className="text-xs font-black text-gray-800">
-                  Study with confidence
-                </p>
-                <p className="text-[10px] text-gray-500">
-                  Your goals are within reach
-                </p>
+                <p className="text-xs font-black text-gray-800">Study with confidence</p>
+                <p className="text-[10px] text-gray-500">Your goals are within reach</p>
               </div>
             </div>
 
             <div className="float-card-delay absolute bottom-16 right-1 z-10 hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-xl backdrop-blur sm:flex">
-              <div className="rounded-xl bg-purple-100 p-2 text-purple-700">
-                <GraduationCap size={22} />
-              </div>
-
+              <GraduationCap size={22} className="text-purple-700" />
               <div>
-                <p className="text-xs font-black text-gray-800">
-                  Your future starts here
-                </p>
-                <p className="text-[10px] text-gray-500">
-                  Prepare. Practise. Progress.
-                </p>
-              </div>
-            </div>
-
-          </div>
-            </div>
-
-            {/* FLOATING BADGES */}
-            <div className="float-card absolute -left-5 top-24 hidden items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:flex">
-              <div className="rounded-xl bg-green-100 p-2 text-green-700">
-                <CheckCircle2 size={22} />
-              </div>
-              <div>
-                <p className="text-xs font-black text-gray-800">Stay Prepared</p>
-                <p className="text-[10px] text-gray-500">One question at a time</p>
-              </div>
-            </div>
-
-            <div className="float-card-delay absolute -right-4 bottom-24 hidden items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:flex">
-              <div className="rounded-xl bg-orange-100 p-2 text-orange-600">
-                <Trophy size={22} />
-              </div>
-              <div>
-                <p className="text-xs font-black text-gray-800">Keep Improving</p>
-                <p className="text-[10px] text-gray-500">Your future matters</p>
+                <p className="text-xs font-black text-gray-800">Your future starts here</p>
+                <p className="text-[10px] text-gray-500">Prepare. Practise. Progress.</p>
               </div>
             </div>
 
           </div>
         </div>
       </section>
-
+      
       {/* EXAMINATIONS */}
       <section id="exams" className="relative py-24">
 
