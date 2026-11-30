@@ -4,46 +4,91 @@ import webpush from "web-push";
 export const runtime = "nodejs";
 
 async function verifyAdmin(request: Request) {
-  const token = request.headers
-    .get("authorization")
-    ?.replace(/^Bearer\s+/i, "");
+  try {
+    const token = request.headers
+      .get("authorization")
+      ?.replace(/^Bearer\s+/i, "");
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!token || !url || !anon || !service) return null;
+    if (!token) {
+      console.error("ADMIN AUTH: Missing access token.");
+      return null;
+    }
 
-  const authClient = createClient(url, anon, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+    if (!url || !anon || !service) {
+      console.error("ADMIN AUTH: Missing environment variables.", {
+        url: !!url,
+        anon: !!anon,
+        service: !!service,
+      });
+      return null;
+    }
 
-  const { data, error } = await authClient.auth.getUser(token);
+    const authClient = createClient(url, anon, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
 
-  if (error || !data.user) return null;
+    const { data, error } =
+      await authClient.auth.getUser(token);
 
-  const adminClient = createClient(url, service, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+    if (error || !data.user) {
+      console.error("ADMIN AUTH: Supabase rejected session.", {
+        message: error?.message,
+        code: error?.code,
+      });
+      return null;
+    }
 
-  const { data: profile } = await adminClient
-    .from("profiles")
-    .select("role")
-    .eq("id", data.user.id)
-    .maybeSingle();
+    const adminClient = createClient(url, service, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
 
-  if (profile?.role !== "admin") return null;
+    const { data: profile, error: profileError } =
+      await adminClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
 
-  return {
-    adminClient,
-    userId: data.user.id,
-  };
+    if (profileError) {
+      console.error("ADMIN AUTH: Profile lookup failed.", {
+        message: profileError.message,
+        code: profileError.code,
+      });
+      return null;
+    }
+
+    if (!profile) {
+      console.error("ADMIN AUTH: Profile not found.");
+      return null;
+    }
+
+    if (profile.role !== "admin") {
+      console.error("ADMIN AUTH: Incorrect role.", {
+        role: profile.role,
+      });
+      return null;
+    }
+
+    console.log("ADMIN AUTH: Verification successful.");
+
+    return {
+      adminClient,
+      userId: data.user.id,
+    };
+  } catch (error) {
+    console.error("ADMIN AUTH: Unexpected error.", error);
+    return null;
+  }
 }
 
 export async function GET(request: Request) {
@@ -69,6 +114,11 @@ export async function GET(request: Request) {
       .limit(10);
 
   if (deviceError || historyError) {
+    console.error("ADMIN DASHBOARD ERROR:", {
+      deviceError,
+      historyError,
+    });
+
     return Response.json(
       { error: "Could not load dashboard data." },
       { status: 500 }
@@ -251,4 +301,4 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-}
+              }
